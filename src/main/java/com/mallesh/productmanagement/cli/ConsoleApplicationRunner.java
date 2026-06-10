@@ -14,7 +14,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConditionalOnProperty(name = "app.console.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "app.console.enabled", havingValue = "true")
 public class ConsoleApplicationRunner implements CommandLineRunner {
 
     private final ProductService productService;

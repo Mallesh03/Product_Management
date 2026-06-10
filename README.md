@@ -1,11 +1,12 @@
-# Product Management Console Application
+# Product Management REST API
 
 ## Project Overview
-This is a Spring Boot console application for managing products with a clean layered architecture. The application supports full CRUD operations for products and persists data in MySQL using Spring Data JPA.
+This is a Spring Boot REST API for managing products with a clean layered architecture. The application supports full CRUD operations for products and persists data in MySQL using Spring Data JPA.
 
 ## Technologies Used
 - Java 17
 - Spring Boot 3.x
+- Spring Web
 - Spring Data JPA
 - Spring Validation
 - MySQL
@@ -15,6 +16,7 @@ This is a Spring Boot console application for managing products with a clean lay
 ## Project Structure
 ```text
 com.mallesh.productmanagement
+├── controller
 ├── cli
 ├── service
 │   └── impl
@@ -55,14 +57,40 @@ mvn clean package
 java -jar target/product-management-0.0.1-SNAPSHOT.jar
 ```
 
-## Console Usage
-When the application starts, use the menu to:
-- create a product
-- list all products
-- get a product by ID
-- update a product
-- delete a product
-- exit the application
+The API runs at:
+```text
+http://localhost:8080
+```
+
+## API Endpoints
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/products` | Create a product |
+| GET | `/api/products` | Get all products |
+| GET | `/api/products/{id}` | Get a product by ID |
+| PUT | `/api/products/{id}` | Update a product |
+| DELETE | `/api/products/{id}` | Delete a product |
+
+## Example Request
+```json
+{
+  "name": "Laptop",
+  "price": 69999.99,
+  "quantity": 10
+}
+```
+
+## Postman Testing
+Import `ProductManagement.postman_collection.json` into Postman and run the requests against:
+```text
+http://localhost:8080/api/products
+```
+
+## Optional Console Mode
+The console runner is disabled by default so the application starts as a REST API. To enable the old console menu, set:
+```properties
+app.console.enabled=true
+```
 
 ## Data Model
 The product record includes:
@@ -71,4 +99,4 @@ The product record includes:
 - `quantity`
 
 ## Notes
-This application runs as a console program and does not expose HTTP endpoints or Swagger UI.
+Validation is applied to incoming product requests. Invalid requests return `400 Bad Request`, and missing products return `404 Not Found`.

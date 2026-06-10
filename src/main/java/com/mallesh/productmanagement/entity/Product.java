@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
@@ -32,10 +33,12 @@ public class Product {
     @Column(nullable = false)
     private String name;
 
+    @NotNull(message = "Price is required")
     @Positive(message = "Price must be greater than zero")
     @Column(nullable = false)
     private Double price;
 
+    @NotNull(message = "Quantity is required")
     @PositiveOrZero(message = "Quantity cannot be negative")
     @Column(nullable = false)
     private Integer quantity;
